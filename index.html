@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atike nöbet takvimi</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#15305f">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nöbet"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400 900; font-display: swap; src: url(nunito-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400 900; font-display: swap; src: url(nunito-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root{color-scheme:light dark;--bg:light-dark(#fff3ee,#0f182c);--card:light-dark(#fff,#1b2742);--ink:light-dark(#1b2747,#f6efee);--soft:light-dark(#5d6480,#b4bcd4);--line:light-dark(#f0dcd4,#2d3b5c);--day:#ffc845;--night:light-dark(#24457f,#4468b0);--full:#c93f27;--off:light-dark(#bfe6da,#2a6458);--roof:light-dark(#1f3763,#0a1122)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,ui-rounded,system-ui,sans-serif;overflow-x:clip}
+header{position:relative;overflow:hidden;color:#fff;background:linear-gradient(#15305f,#2c5590 52%,#e99a8c 82%,#ffd6a3);padding:clamp(24px,4vw,44px) max(18px,calc((100vw - 1160px)/2)) 210px}
+@media(min-width:760px){header{padding-bottom:170px}}
+header{padding-top:calc(env(safe-area-inset-top,0px) + clamp(24px,4vw,44px))}
+header>*{position:relative}
+header svg{position:absolute}
+#sky{inset:0;width:100%;height:100%}
+#town{left:0;bottom:-1px;width:100%;height:92px}
+#stork{width:clamp(190px,30vw,330px);right:max(14px,calc((100vw - 1160px)/2));bottom:62px;animation:fly 5s ease-in-out infinite alternate}
+#sun{width:120px;height:120px;left:12%;bottom:18px}
+@keyframes fly{to{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){#stork{animation:none}}
+h1{margin:0;font-size:17px;font-weight:700}
+h2{margin:0 0 14px;font-size:24px;font-weight:900;line-height:1.1}
+#next{font-size:clamp(33px,5.6vw,52px);font-weight:900;line-height:1.05;margin:10px 0;max-width:15em;text-wrap:balance}
+#sub{margin:0;font-size:17px;max-width:34em}
+#cd{margin-top:18px;max-width:430px}
+#cd p{margin:0 0 7px;font-weight:700}
+#cd>div:first-of-type{display:flex;gap:8px}
+#cd span{flex:1;max-width:96px;background:#0e2247;border-radius:14px;padding:9px 4px 8px;text-align:center;font-size:14px;line-height:1.2}
+#cd b{display:block;font-size:clamp(30px,8vw,42px);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
+#cd span:last-child b{color:#ffc845}
+#pb{height:10px;border-radius:9px;background:#0e2247;margin-top:12px;overflow:hidden}#pb i{display:block;height:100%;background:#ffc845;border-radius:9px}
+#prog{margin-bottom:16px}#prog p{margin:0 0 8px}
+#dots{display:flex;gap:4px;margin-bottom:12px}#dots i{flex:1;height:12px;border-radius:9px;opacity:.28}#dots .done{opacity:1}
+main{display:grid;gap:36px;grid-template-columns:minmax(0,1fr);padding:clamp(24px,4vw,44px) max(14px,calc((100vw - 1160px)/2)) 56px}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wk,#cal{--gap:clamp(4px,.8vw,8px);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--gap)}
+.wk{font-size:14px;font-weight:700;color:var(--soft);text-align:center;margin-bottom:8px}
+#cal button{position:relative;border:0;border-radius:14px;background:var(--card);height:clamp(84px,10.5vw,106px);padding:7px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.15}
+#cal b{font-size:15px;font-weight:800}
+#cal svg{width:clamp(22px,3vw,30px);height:clamp(22px,3vw,30px)}
+#cal strong{font-size:clamp(13px,1.9vw,17px);font-weight:800;white-space:nowrap;margin-top:auto}
+#cal .x b{color:var(--soft)}
+#cal small{position:absolute;left:calc(var(--gap)*-1 - 1px);bottom:7px;padding:3px 7px 3px 6px;border-radius:0 99px 99px 0;font-size:13px;font-weight:700;white-space:nowrap}
+#cal small i{font-style:normal}
+@media(max-width:759px){#cal small i{display:none}}
+#cal .mark::after{content:"";position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:currentColor}
+#cal .today{box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--ink)}
+#cal .past{opacity:.6}
+.g{background:var(--day)!important;color:#1b2747!important}.n{background:var(--night)!important;color:#fff!important}.t{background:var(--full)!important;color:#fff!important}.i{background:var(--off)!important}
+.hint{color:var(--soft);font-size:15px;margin:14px 0 0;max-width:60ch}
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:22px 0 0;padding:0}
+@media(min-width:600px){.sum{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sum div{display:flex;flex-direction:column-reverse;justify-content:flex-end;background:var(--card);border-radius:14px;padding:12px 14px}.sum dd{margin:0;font-size:34px;font-weight:900;line-height:1.1}.sum dt{font-size:14px;line-height:1.3;color:var(--soft)}
+#list{list-style:none;margin:0;padding:4px 16px;background:var(--card);border-radius:18px}
+#list li{display:grid;grid-template-columns:50px minmax(0,1fr);gap:14px;align-items:center;padding:11px 0}
+#list li+li{border-top:1px solid var(--line)}
+#list .d{border-radius:13px;text-align:center;font-weight:900;font-size:21px;line-height:1;padding:14px 0}
+#list p{margin:0;line-height:1.35}#list p+p{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.bar{height:7px;border-radius:9px;background:var(--line);margin:6px 0 4px}.bar span{display:block;height:100%;border-radius:9px}
+#list .past{opacity:.6}
+.act{min-height:48px;border:0;border-radius:99px;padding:11px 22px;font-weight:800;background:var(--ink);color:var(--bg)}
+.line{background:none;border:2px solid var(--ink);color:var(--ink)}
+#ics{margin-top:16px;width:100%}
+#msg{min-height:22px;margin:8px 0 0;font-size:14px}
+dialog{width:min(440px,calc(100vw - 24px));border:0;border-radius:22px;padding:22px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0f182cb0}
+fieldset{border:0;padding:0;margin:0 0 16px;display:grid;gap:8px}
+fieldset label{display:flex;gap:10px;align-items:center;min-height:46px;padding:6px 14px;border-radius:14px;background:var(--card);font-weight:700;cursor:pointer}
+fieldset input{width:20px;height:20px;accent-color:currentColor}
+#note{width:100%;min-height:46px;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--soft);border-radius:14px;padding:10px 12px;margin:4px 0 16px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+[hidden]{display:none!important}
+</style></head><body>
+<header>
+<svg id="sky" aria-hidden="true" fill="#fff"><circle cx="6%" cy="8%" r="1.4"/><circle cx="17%" cy="30%" r="1"/><circle cx="31%" cy="6%" r="1.6"/><circle cx="44%" cy="20%" r="1"/><circle cx="56%" cy="9%" r="1.3"/><circle cx="66%" cy="31%" r="1"/><circle cx="74%" cy="7%" r="1.8"/><circle cx="83%" cy="24%" r="1.2"/><circle cx="91%" cy="12%" r="1.5"/><circle cx="96%" cy="36%" r="1"/><circle cx="50%" cy="40%" r="1"/></svg>
+<svg id="sun" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#ffe3b0" opacity=".45"/><circle cx="60" cy="60" r="40" fill="#ffc845"/></svg>
+<svg id="stork" viewBox="0 0 270 160" role="img" aria-label="Bohçada bebek taşıyan leylek">
+<path d="M104 78C112 44 134 20 172 8C168 40 154 64 132 84Z" fill="#c9d6ea"/><path d="M146 22C154 16 163 11 172 8C171 18 168 28 164 37Z" fill="#1b2747"/>
+<path d="M62 92L6 106M66 96L12 116" stroke="#e8603c" stroke-width="4" stroke-linecap="round"/>
+<path d="M44 90C66 64 120 60 152 80C136 106 82 112 44 90Z" fill="#fff"/><path d="M44 90C80 100 122 98 152 80C136 106 82 112 44 90Z" fill="#dbe4f1"/>
+<path d="M142 84C170 88 168 58 196 58" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="198" cy="57" r="11" fill="#fff"/>
+<path d="M206 51L248 64L205 64Z" fill="#f0703f"/><circle cx="201" cy="54" r="2.3" fill="#1b2747"/>
+<path d="M126 84C116 50 88 20 34 6C44 48 70 80 104 90Z" fill="#fff"/><path d="M34 6C52 11 67 17 79 25L62 60C48 45 38 27 34 6Z" fill="#1b2747"/><path d="M79 25L62 60M92 35L78 74M106 50L94 84" stroke="#c9d6ea" stroke-width="2.5"/>
+<path d="M242 63L224 104M242 63L262 104" stroke="#fff" stroke-width="3"/><path d="M216 112C220 98 266 98 269 112C272 142 260 153 242 153C224 153 213 142 216 112Z" fill="#ffb3a7"/><path d="M214 118C230 134 256 134 270 118C272 142 260 153 242 153C224 153 213 142 214 118Z" fill="#f58f84"/>
+<circle cx="242" cy="108" r="14" fill="#ffdcc2"/><path d="M228 106C228 88 256 88 256 106C248 100 236 100 228 106Z" fill="#fff"/><path d="M234 110q3 3 6 0M245 110q3 3 6 0M240 116q2.500 2 5 0" stroke="#1b2747" stroke-width="1.600" fill="none" stroke-linecap="round"/></svg>
+<svg id="town" viewBox="0 0 1440 92" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 92V68L45 46L90 68V92ZM90 92V50L125 28L160 50V92ZM160 92V74L215 52L270 74V92ZM270 92V58L310 36L350 58V92ZM350 92V38L382 16L414 38V92ZM414 92V70L474 48L534 70V92ZM534 92V54L577 32L620 54V92ZM620 92V66L657 44L694 66V92ZM694 92V46L746 24L798 46V92ZM798 92V72L844 50L890 72V92ZM890 92V52L925 30L960 52V92ZM960 92V64L1019 42L1078 64V92ZM1078 92V42L1120 20L1162 42V92ZM1162 92V70L1200 48L1238 70V92ZM1238 92V56L1292 34L1346 56V92ZM1346 92V66L1393 44L1440 66V92Z" fill="var(--roof)"/><g fill="#ffc845"><rect x="41.4" y="76" width="9" height="11" rx="2"/><rect x="111" y="58" width="9" height="11" rx="2"/><rect x="133.4" y="58" width="9" height="11" rx="2"/><rect x="210.6" y="82" width="9" height="11" rx="2"/><rect x="294" y="66" width="9" height="11" rx="2"/><rect x="319.6" y="66" width="9" height="11" rx="2"/><rect x="379.44" y="46" width="9" height="11" rx="2"/><rect x="450" y="78" width="9" height="11" rx="2"/><rect x="488.4" y="78" width="9" height="11" rx="2"/><rect x="573.56" y="62" width="9" height="11" rx="2"/><rect x="642.2" y="74" width="9" height="11" rx="2"/><rect x="665.88" y="74" width="9" height="11" rx="2"/><rect x="741.84" y="54" width="9" height="11" rx="2"/><rect x="825.6" y="80" width="9" height="11" rx="2"/><rect x="855.04" y="80" width="9" height="11" rx="2"/><rect x="922.2" y="60" width="9" height="11" rx="2"/><rect x="995.4" y="72" width="9" height="11" rx="2"/><rect x="1033.16" y="72" width="9" height="11" rx="2"/><rect x="1116.64" y="50" width="9" height="11" rx="2"/><rect x="1184.8" y="78" width="9" height="11" rx="2"/><rect x="1209.12" y="78" width="9" height="11" rx="2"/><rect x="1287.68" y="64" width="9" height="11" rx="2"/><rect x="1374.2" y="74" width="9" height="11" rx="2"/><rect x="1404.28" y="74" width="9" height="11" rx="2"/></g></svg>
+<h1>Atike’nin Ocak 2027 nöbetleri</h1><p id="next">14 nöbet, 200 saat</p><p id="sub"></p>
+<div id="cd" role="timer" hidden><p id="cl"></p><div><span id="bd"><b id="cg"></b>gün</span><span><b id="ch"></b>saat</span><span><b id="cm"></b>dakika</span><span><b id="cs"></b>saniye</span></div><div id="pb" hidden><i></i></div></div></header>
+<main>
+<section><h2>Ay görünümü</h2>
+<div class="wk" aria-hidden="true"><span>Pt</span><span>Sa</span><span>Ça</span><span>Pe</span><span>Cu</span><span>Ct</span><span>Pz</span></div>
+<div id="cal"><button type="button" data-d="1" class="x  " style="grid-column:5" aria-label="1 Ocak Cuma, Boş "><b>1</b></button><button type="button" data-d="2" class="t  " aria-label="2 Ocak Cumartesi, 24 saat 08–08"><b>2</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="translate(-1 -1) scale(.62)"><circle cx="12" cy="12" r="5"></circle><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"></path></g><g transform="translate(10 10) scale(.6)"><path d="M20 14.500A8.500 8.500 0 1 1 10.500 3.600A7 7 0 0 0 20 14.500Z"></path></g></svg><strong>08–08</strong></button><button type="button" data-d="3" class="x  " aria-label="3 Ocak Pazar, Boş , sabah 08:00 çıkış"><b>3</b><small class="t"><i>08 </i>çıkış</small></button><button type="button" data-d="4" class="x  " aria-label="4 Ocak Pazartesi, Boş "><b>4</b></button><button type="button" data-d="5" class="x  " aria-label="5 Ocak Salı, Boş "><b>5</b></button><button type="button" data-d="6" class="g  " aria-label="6 Ocak Çarşamba, Gündüz 08–16"><b>6</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"></path></svg><strong>08–16</strong></button><button type="button" data-d="7" class="n  " aria-label="7 Ocak Perşembe, Gece 16–08"><b>7</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 10.500 3.600A7 7 0 0 0 20 14.500Z"></path></svg><strong>16–08</strong></button><button type="button" data-d="8" class="x  " aria-label="8 Ocak Cuma, Boş , sabah 08:00 çıkış"><b>8</b><small class="n"><i>08 </i>çıkış</small></button><button type="button" data-d="9" class="x  " aria-label="9 Ocak Cumartesi, Boş "><b>9</b></button><button type="button" data-d="10" class="x  " aria-label="10 Ocak Pazar, Boş "><b>10</b></button><button type="button" data-d="11" class="n  " aria-label="11 Ocak Pazartesi, Gece 16–08"><b>11</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 10.500 3.600A7 7 0 0 0 20 14.500Z"></path></svg><strong>16–08</strong></button><button type="button" data-d="12" class="x  " aria-label="12 Ocak Salı, Boş , sabah 08:00 çıkış"><b>12</b><small class="n"><i>08 </i>çıkış</small></button><button type="button" data-d="13" class="g  " aria-label="13 Ocak Çarşamba, Gündüz 08–16"><b>13</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"></path></svg><strong>08–16</strong></button><button type="button" data-d="14" class="n  " aria-label="14 Ocak Perşembe, Gece 16–08"><b>14</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 10.500 3.600A7 7 0 0 0 20 14.500Z"></path></svg><strong>16–08</strong></button><button type="button" data-d="15" class="x  " aria-label="15 Ocak Cuma, Boş , sabah 08:00 çıkış"><b>15</b><small class="n"><i>08 </i>çıkış</small></button><button type="button" data-d="16" class="t  " aria-label="16 Ocak Cumartesi, 24 saat 08–08"><b>16</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="translate(-1 -1) scale(.62)"><circle cx="12" cy="12" r="5"></circle><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"></path></g><g transform="translate(10 10) scale(.6)"><path d="M20 14.500A8.500 8.500 0 1 1 10.500 3.600A7 7 0 0 0 20 14.500Z"></path></g></svg><strong>08–08</strong></button><button type="button" data-d="17" class="x  " aria-label="17 Ocak Pazar, Boş , sabah 08:00 çıkış"><b>17</b><small class="t"><i>08 </i>çıkış</small></button><button type="button" data-d="18" class="n  " aria-label="18 Ocak Pazartesi, Gece 16–08"><b>18</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 10.500 3.600A7 7 0 0 0 20 14.500Z"></path></svg><strong>16–08</strong></button><button type="button" data-d="19" class="x  " aria-label="19 Ocak Salı, Boş , sabah 08:00 çıkış"><b>19</b><small class="n"><i>08 </i>çıkış</small></button><button type="button" data-d="20" class="g  " aria-label="20 Ocak Çarşamba, Gündüz 08–16"><b>20</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"></path></svg><strong>08–16</strong></button><button type="button" data-d="21" class="g  " aria-label="21 Ocak Perşembe, Gündüz 08–16"><b>21</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"></path></svg><strong>08–16</strong></button><button type="button" data-d="22" class="x  " aria-label="22 Ocak Cuma, Boş "><b>22</b></button><button type="button" data-d="23" class="x  " aria-label="23 Ocak Cumartesi, Boş "><b>23</b></button><button type="button" data-d="24" class="t  " aria-label="24 Ocak Pazar, 24 saat 08–08"><b>24</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g transform="translate(-1 -1) scale(.62)"><circle cx="12" cy="12" r="5"></circle><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"></path></g><g transform="translate(10 10) scale(.6)"><path d="M20 14.500A8.500 8.500 0 1 1 10.500 3.600A7 7 0 0 0 20 14.500Z"></path></g></svg><strong>08–08</strong></button><button type="button" data-d="25" class="x  " aria-label="25 Ocak Pazartesi, Boş , sabah 08:00 çıkış"><b>25</b><small class="t"><i>08 </i>çıkış</small></button><button type="button" data-d="26" class="g  " aria-label="26 Ocak Salı, Gündüz 08–16"><b>26</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"></path></svg><strong>08–16</strong></button><button type="button" data-d="27" class="n  " aria-label="27 Ocak Çarşamba, Gece 16–08"><b>27</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 10.500 3.600A7 7 0 0 0 20 14.500Z"></path></svg><strong>16–08</strong></button><button type="button" data-d="28" class="x  " aria-label="28 Ocak Perşembe, Boş , sabah 08:00 çıkış"><b>28</b><small class="n"><i>08 </i>çıkış</small></button><button type="button" data-d="29" class="g  " aria-label="29 Ocak Cuma, Gündüz 08–16"><b>29</b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"></path></svg><strong>08–16</strong></button><button type="button" data-d="30" class="x  " aria-label="30 Ocak Cumartesi, Boş "><b>30</b></button><button type="button" data-d="31" class="x  " aria-label="31 Ocak Pazar, Boş "><b>31</b></button></div>
+<p class="hint">Güneş gündüz, ay gece, ikisi birden 24 saat nöbet. “Çıkış” yazan günlerde sabah 08:00’de nöbetten çıkıyor. <span id="edit" hidden>Nöbet değişirse ya da not eklemek istersen güne dokun; o gün noktayla işaretlenir. Değişiklikler yalnızca bu cihazda saklanır.</span></p>
+<dl class="sum" id="sum"><div><dt>nöbet</dt><dd>14</dd></div><div><dt>saat çalışma</dt><dd>200</dd></div><div><dt>saat fazla mesai (160 saatin üstü)</dt><dd>40</dd></div><div><dt>tam boş gün</dt><dd>9</dd></div></dl>
+</section>
+<section><h2>Nöbet listesi</h2><div id="prog"></div><ol id="list"><li class=""><div class="d t">2</div><div><p><b>Cumartesi</b>, 24 saat 08–08</p><div class="bar"><span class="t" style="width:100%;margin-left:0%"></span></div><p>Çıkış 3&nbsp;Ocak Pazar 08:00</p></div></li><li class=""><div class="d g">6</div><div><p><b>Çarşamba</b>, gündüz 08–16, 8 saat</p><div class="bar"><span class="g" style="width:33.333333333333336%;margin-left:0%"></span></div></div></li><li class=""><div class="d n">7</div><div><p><b>Perşembe</b>, gece 16–08, 16 saat</p><div class="bar"><span class="n" style="width:66.66666666666667%;margin-left:33.333333333333336%"></span></div><p>Çıkış 8&nbsp;Ocak Cuma 08:00</p></div></li><li class=""><div class="d n">11</div><div><p><b>Pazartesi</b>, gece 16–08, 16 saat</p><div class="bar"><span class="n" style="width:66.66666666666667%;margin-left:33.333333333333336%"></span></div><p>Çıkış 12&nbsp;Ocak Salı 08:00</p></div></li><li class=""><div class="d g">13</div><div><p><b>Çarşamba</b>, gündüz 08–16, 8 saat</p><div class="bar"><span class="g" style="width:33.333333333333336%;margin-left:0%"></span></div></div></li><li class=""><div class="d n">14</div><div><p><b>Perşembe</b>, gece 16–08, 16 saat</p><div class="bar"><span class="n" style="width:66.66666666666667%;margin-left:33.333333333333336%"></span></div><p>Çıkış 15&nbsp;Ocak Cuma 08:00</p></div></li><li class=""><div class="d t">16</div><div><p><b>Cumartesi</b>, 24 saat 08–08</p><div class="bar"><span class="t" style="width:100%;margin-left:0%"></span></div><p>Çıkış 17&nbsp;Ocak Pazar 08:00</p></div></li><li class=""><div class="d n">18</div><div><p><b>Pazartesi</b>, gece 16–08, 16 saat</p><div class="bar"><span class="n" style="width:66.66666666666667%;margin-left:33.333333333333336%"></span></div><p>Çıkış 19&nbsp;Ocak Salı 08:00</p></div></li><li class=""><div class="d g">20</div><div><p><b>Çarşamba</b>, gündüz 08–16, 8 saat</p><div class="bar"><span class="g" style="width:33.333333333333336%;margin-left:0%"></span></div></div></li><li class=""><div class="d g">21</div><div><p><b>Perşembe</b>, gündüz 08–16, 8 saat</p><div class="bar"><span class="g" style="width:33.333333333333336%;margin-left:0%"></span></div></div></li><li class=""><div class="d t">24</div><div><p><b>Pazar</b>, 24 saat 08–08</p><div class="bar"><span class="t" style="width:100%;margin-left:0%"></span></div><p>Çıkış 25&nbsp;Ocak Pazartesi 08:00</p></div></li><li class=""><div class="d g">26</div><div><p><b>Salı</b>, gündüz 08–16, 8 saat</p><div class="bar"><span class="g" style="width:33.333333333333336%;margin-left:0%"></span></div></div></li><li class=""><div class="d n">27</div><div><p><b>Çarşamba</b>, gece 16–08, 16 saat</p><div class="bar"><span class="n" style="width:66.66666666666667%;margin-left:33.333333333333336%"></span></div><p>Çıkış 28&nbsp;Ocak Perşembe 08:00</p></div></li><li class=""><div class="d g">29</div><div><p><b>Cuma</b>, gündüz 08–16, 8 saat</p><div class="bar"><span class="g" style="width:33.333333333333336%;margin-left:0%"></span></div></div></li></ol>
+<button class="act" id="ics" hidden>Telefon takvimine aktar</button>
+<p id="msg" role="status"></p></section>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><form id="f"><h2 id="dt"></h2><fieldset id="opts" aria-label="Nöbet türü"></fieldset>
+<label for="note">Not</label><input id="note" maxlength="120" placeholder="Örneğin: nöbeti Elif ile değiştim" autocomplete="off">
+<div class="row"><button class="act" id="save">Kaydet</button><button type="button" class="act line" id="close">Vazgeç</button><button type="button" class="act line" id="reset">Çizelgeye döndür</button></div><p id="err" role="alert"></p></form></dialog>
+<script>
+// Tek dosyalık sürüm: değişiklikler bu tarayıcıda saklanır, takvim dosyası doğrudan iner
+{const K='nobet-2027-01';let cb,m=null;try{m=JSON.parse(localStorage.getItem(K)||'{}');localStorage.setItem(K,JSON.stringify(m))}catch(e){m=null}
+const go=()=>cb({docs:Object.keys(m).map(id=>({id,data:()=>m[id]}))}),put=n=>{localStorage.setItem(K,JSON.stringify(n));m=n;go()};
+const db=m&&{collection:()=>({onSnapshot:f=>{cb=f;go()}}),doc:p=>{const id=p.split('/')[1];return{set:async v=>put({...m,[id]:v}),delete:async()=>{const n={...m};delete n[id];put(n)}}}};
+const dl={save:async({filename,data})=>{if(!m||!Object.keys(m).length){location.href='ocak-2027-nobet.ics';return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar'}));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}};
+window.claude={use:async n=>n==='db'?db:n==='downloads'?dl:null};
+document.getElementById('edit').hidden=false}
+</script>
+<script>
+{
+// Resmi çizelge: g = 08-16, n = 16-08, t = 08-08, i = izin
+const ROSTER={2:'t',6:'g',7:'n',11:'n',13:'g',14:'n',16:'t',18:'n',20:'g',21:'g',24:'t',26:'g',27:'n',29:'g'};
+const T={g:{name:'Gündüz',time:'08–16',start:8,h:8},n:{name:'Gece',time:'16–08',start:16,h:16},t:{name:'24 saat',time:'08–08',start:8,h:24},i:{name:'İzin',time:'İzin',h:0},x:{name:'Boş',time:'',h:0}};
+const SUN='<circle cx="12" cy="12" r="5"/><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/>',MOON='<path d="M20 14.500A8.500 8.500 0 1 1 10.500 3.600A7 7 0 0 0 20 14.500Z"/>';
+const svg=p=>`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${p}</svg>`;
+const ICON={g:svg(SUN),n:svg(MOON),t:svg(`<g transform="translate(-1 -1) scale(.62)">${SUN}</g><g transform="translate(10 10) scale(.6)">${MOON}</g>`),i:'',x:''};
+const DAYS=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],N=31,H=36e5;
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const at=(d,h)=>Date.UTC(2027,0,d,h-3); // Türkiye saati UTC+3
+const wd=d=>DAYS[new Date(Date.UTC(2027,0,d)).getUTCDay()];
+const dm=d=>d>N?`${d-N}\u00a0Şubat`:`${d}\u00a0Ocak`;
+let edits={},db=null,ready=false,cur=0,lastDay=null,doneN=0;
+const kind=d=>T[edits[d]?.shift]?edits[d].shift:ROSTER[d]||'x';
+const works=k=>T[k].h>0;
+const shifts=()=>Array.from({length:N},(_,i)=>i+1).filter(d=>works(kind(d))).map(d=>{const k=kind(d),s=at(d,T[k].start);return{d,k,s,e:s+T[k].h*H}});
+const endDay=x=>x.k==='g'?x.d:x.d+1,endHour=x=>x.k==='g'?'16:00':'08:00';
+const today=()=>Math.floor((Date.now()+3*H-Date.UTC(2027,0,1))/864e5)+1;
+const put=(i,v)=>{if($(i).textContent!==v)$(i).textContent=v};
+function head(){
+  const now=Date.now(),all=shifts(),on=all.find(x=>x.s<=now&&now<x.e),nx=all.find(x=>x.s>now);
+  if(all.filter(x=>x.e<=now).length!==doneN)return render(); // nöbet bitince listeyi tazele
+  const say=x=>`${dm(x.d)} ${wd(x.d)}, ${T[x.k].start===8?'08:00':'16:00'}`,goal=on?on.e:nx?.s;
+  if(on){put('next',`Şu an nöbette, çıkış ${endHour(on)}`);put('sub',nx?`Sonraki nöbet: ${say(nx)}.`:'Bu ayın son nöbeti.');put('cl','Çıkışa kalan')}
+  else if(nx){const e=endDay(nx);put('next',`Sıradaki nöbet: ${say(nx)}`);put('sub',`${T[nx.k].name} nöbeti, çıkış ${e===nx.d?'aynı gün':dm(e)+' '+wd(e)} ${endHour(nx)}.`);put('cl','Nöbete kalan')}
+  else{put('next','Ocak nöbetleri bitti');put('sub','Yeni ayın çizelgesi gelince eklenecek.')}
+  $('cd').hidden=!goal;if(!goal)return;
+  const q=Math.ceil((goal-now)/1e3),p=n=>String(n).padStart(2,'0'),g=Math.floor(q/86400);
+  $('bd').hidden=!g;put('cg',String(g));put('ch',p(Math.floor(q/3600)%24));put('cm',p(Math.floor(q/60)%60));put('cs',p(q%60));
+  $('pb').hidden=!on;if(on)$('pb').firstChild.style.width=(now-on.s)/(on.e-on.s)*100+'%';
+}
+function render(){
+  const t=lastDay=today(),all=shifts(),out=new Map(all.filter(x=>x.k!=='g').map(x=>[x.d+1,x.k]));let c='';
+  for(let d=1;d<=N;d++){const k=kind(d),e=edits[d],o=out.get(d);
+    const tag=o&&!works(k)?`<small class="${o}"><i>08 </i>çıkış</small>`:'';
+    c+=`<button type="button" data-d="${d}" class="${k} ${d===t?'today':d<t?'past':''} ${e?.note||e?.shift?'mark':''}"${d===1?' style="grid-column:5"':''} aria-label="${d} Ocak ${wd(d)}, ${T[k].name} ${T[k].time}${o?', sabah 08:00 çıkış':''}${e?.note?', not: '+esc(e.note):''}"><b>${d}</b>${ICON[k]}${T[k].time?`<strong>${T[k].time}</strong>`:''}${tag}</button>`}
+  $('cal').innerHTML=c;
+  const rows=all.concat(Array.from({length:N},(_,i)=>i+1).filter(d=>!works(kind(d))&&(edits[d]?.note||kind(d)==='i')).map(d=>({d,k:kind(d)}))).sort((a,b)=>a.d-b.d);
+  $('list').innerHTML=rows.map(x=>{const n=edits[x.d]?.note,w=works(x.k);
+    return `<li class="${(w?x.e<Date.now():x.d<t)?'past':''}"><div class="d ${x.k}">${x.d}</div><div><p><b>${wd(x.d)}</b>, ${T[x.k].name.toLocaleLowerCase('tr')}${w?' '+T[x.k].time:''}${w&&x.k!=='t'?`, ${T[x.k].h} saat`:''}</p>${w?`<div class="bar"><span class="${x.k}" style="width:${T[x.k].h/.24}%;margin-left:${(T[x.k].start-8)/.24}%"></span></div>`:''}${w&&x.k!=='g'?`<p>Çıkış ${dm(x.d+1)} ${wd(x.d+1)} 08:00</p>`:''}${n?`<p>Not: ${esc(n)}</p>`:''}</div></li>`}).join('');
+  doneN=all.filter(x=>x.e<=Date.now()).length;
+  let f=Math.max(1,t);while(f<=N&&(works(kind(f))||out.has(f)))f++;
+  $('prog').innerHTML=`<p>Biten nöbet: <b>${doneN} / ${all.length}</b></p><div id="dots" aria-hidden="true">${all.map((x,i)=>`<i class="${x.k} ${i<doneN?'done':''}"></i>`).join('')}</div>`+(f>N?'':`<p>${f===t?'<b>Bugün tam boş gün</b>':`Sıradaki tam boş gün: <b>${dm(f)} ${wd(f)}</b>, ${f-t===1?'yarın':f-t+' gün sonra'}`}</p>`);
+  const h=all.reduce((a,x)=>a+T[x.k].h,0);let need=160,free=0;
+  for(let d=1;d<=N;d++){const w=new Date(Date.UTC(2027,0,d)).getUTCDay();if(kind(d)==='i'&&w%6&&d!==1)need-=8;if(!works(kind(d))&&!out.has(d))free++}
+  $('sum').innerHTML=[[all.length,'nöbet'],[h,'saat çalışma'],[Math.max(0,h-need),`saat fazla mesai (${need} saatin üstü)`],[free,'tam boş gün']].map(([a,b])=>`<div><dt>${b}</dt><dd>${a}</dd></div>`).join('');
+  head();
+}
+function open(d,v){cur=d;$('dt').textContent=`${d} Ocak ${wd(d)}`;const k=v?.shift||kind(d);
+  $('opts').innerHTML=['x','g','n','t','i'].map(o=>`<label class="${o}"><input type="radio" name="s" id="s-${o}" value="${o}"${o===k?' checked':''}>${T[o].name} ${o==='i'?'':T[o].time}</label>`).join('');
+  $('note').value=v?.note??edits[d]?.note??'';$('reset').hidden=!edits[d];$('err').textContent='';$('dlg').showModal()}
+async function write(fn){for(const b of [$('save'),$('reset')])b.disabled=true;
+  try{await fn();$('dlg').close()}catch(e){$('err').textContent='Kaydedilemedi. Bağlantını kontrol edip tekrar dene.'}
+  for(const b of [$('save'),$('reset')])b.disabled=false}
+$('cal').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!ready){$('msg').textContent='Değişiklik kaydı şu an kullanılamıyor.';return}open(+b.dataset.d)};
+$('f').onsubmit=e=>{e.preventDefault();const s=$('f').elements.s.value,note=$('note').value.trim(),d=cur,v={};
+  if(s!==(ROSTER[d]||'x'))v.shift=s;if(note)v.note=note;const ref=db.doc('days/2027-01-'+String(d).padStart(2,'0'));
+  write(()=>v.shift||v.note?ref.set(v):edits[d]?ref.delete():Promise.resolve())};
+$('reset').onclick=()=>write(()=>db.doc('days/2027-01-'+String(cur).padStart(2,'0')).delete());
+$('close').onclick=()=>$('dlg').close();
+function ics(){const z=ms=>new Date(ms).toISOString().replace(/[-:]|\.\d+/g,''),tx=s=>s.replace(/[\\;,]/g,'\\$&').replace(/\n/g,' ');
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nobet takvimi//TR','CALSCALE:GREGORIAN',...shifts().flatMap(x=>['BEGIN:VEVENT',`UID:nobet-2027-01-${x.d}@nobet-takvimi`,`DTSTAMP:${z(Date.now())}`,`DTSTART:${z(x.s)}`,`DTEND:${z(x.e)}`,`SUMMARY:Nöbet ${T[x.k].time} (${T[x.k].name})`,...(edits[x.d]?.note?[`DESCRIPTION:${tx(edits[x.d].note)}`]:[]),
+    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Yarın nöbet var',`TRIGGER:-PT${T[x.k].start+4}H`,'END:VALARM','END:VEVENT']),'END:VCALENDAR',''].join('\r\n')}
+function start(s){render();
+  setInterval(()=>today()!==lastDay?render():head(),1e3);
+  const c=window.claude;if(!c?.use){$('edit').hidden=true;return}
+  c.use('downloads').then(dl=>{if(!dl)return;$('ics').hidden=false;$('ics').onclick=async()=>{try{await dl.save({filename:'atike-ocak-2027-nobet.ics',data:ics()});$('msg').textContent='Dosyayı açınca nöbetler takvimine eklenir; her nöbetten önceki akşam 20:00’de hatırlatır.'}catch(e){$('msg').textContent='Dosya kaydedilmedi.'}}}).catch(()=>{});
+  c.use('db').then(x=>{if(!x){$('edit').textContent='Değişiklikler şu an yüklenemiyor; yalnızca basılı çizelge görünüyor.';return}db=x;
+    db.collection('days').onSnapshot(q=>{const n={};q.docs.forEach(d=>{const m=/^2027-01-(\d\d)$/.exec(d.id);if(m)n[+m[1]]=d.data()});edits=n;const first=!ready;ready=true;render();if(first&&s?.d)open(s.d,s)},()=>{$('msg').textContent='Kayıtlı değişiklikler yüklenemedi; sayfayı yenile.'})}).catch(()=>{});
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>$('dlg').open?{d:cur,shift:$('f').elements.s.value,note:$('note').value}:{});
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body></html>
