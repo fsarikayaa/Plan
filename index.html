@@ -2,6 +2,7 @@
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Atike nöbet takvimi</title>
+<meta name="surum" content="3e2e1b8e8ee2">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#15305f">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nöbet"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
@@ -110,6 +111,7 @@ a.act{display:inline-flex;align-items:center;gap:9px;text-decoration:none}a.wa{b
 #wf{display:grid;gap:12px}#wf label{display:grid;gap:5px;font-weight:600;font-size:15px}#wf input{min-height:46px;width:100%;font:inherit;color:inherit;background:var(--bg);border:1.500px solid var(--soft);border-radius:11px;padding:10px 12px}
 #dn{margin:0 0 12px;padding:0;list-style:none}#dn li{background:var(--card);border-radius:11px;padding:9px 12px;margin-bottom:6px;white-space:pre-wrap;overflow-wrap:anywhere}
 [hidden]{display:none!important}
+#yeni{position:fixed;z-index:20;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));max-width:440px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#172340;color:#fff;border-radius:14px;padding:10px 12px 10px 18px;font-weight:600;box-shadow:0 6px 24px #0005}#yeni button{min-height:44px;border:0;border-radius:10px;padding:0 16px;background:#ffc845;color:#172340;font-weight:700}
 </style></head><body>
 <header id="top"><h1>Atike’nin nöbetleri</h1><p id="td">Ocak 2027</p><nav id="nav" aria-label="Görünümler" hidden><button type="button" data-v="bugun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>Bugün</button><button type="button" data-v="takvim"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 2.800V6M16 2.800V6"/></svg>Takvim</button><button type="button" data-v="liste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg>Liste</button><button type="button" data-v="ozet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-10"/></svg>Özet</button><button type="button" data-v="notlar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500h14v10l-5 5H5zM14 19.500v-5h5M8.500 9h7M8.500 12.500h3"/></svg>Notlar</button><button type="button" data-v="keyif"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M8.300 14c1.700 2.800 5.700 2.800 7.400 0M9 9.500h.01M15 9.500h.01"/></svg>Keyif</button></nav></header>
 <main>
@@ -394,4 +396,9 @@ hot?.snapshot?.(()=>({ky:$('yf').hidden?null:$('yt').value,wp:$('wf').hidden?nul
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script>{const surum=document.querySelector('meta[name=surum]').content;let yazi=false,son=0;addEventListener('input',()=>yazi=true);addEventListener('submit',()=>setTimeout(()=>yazi=false,1500));
+const bak=async()=>{if(document.visibilityState!=='visible'||Date.now()-son<3e4)return;son=Date.now();try{const y=await fetch('./',{cache:'no-store'});if(!y.ok)return;const v=/<meta name="surum" content="([0-9a-f]+)"/.exec(await y.text())?.[1];if(!v||v===surum)return;
+if(yazi||document.querySelector('dialog[open]')){if(!document.getElementById('yeni')){const d=document.createElement('div');d.id='yeni';d.setAttribute('role','status');d.innerHTML='<span>Yeni sürüm hazır</span><button type="button">Yenile</button>';d.lastChild.onclick=()=>location.reload();document.body.append(d)}return}
+if(sessionStorage.getItem('nobet-surum')===v)return;sessionStorage.setItem('nobet-surum',v);location.reload()}catch(e){}};
+document.addEventListener('visibilitychange',bak);addEventListener('pageshow',bak);addEventListener('online',bak);setInterval(bak,6e5)}</script>
 </body></html>
