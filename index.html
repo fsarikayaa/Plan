@@ -2,7 +2,7 @@
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Atike nöbet takvimi</title>
-<meta name="surum" content="0b1406ff7da0">
+<meta name="surum" content="1a6a1c4c9476">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#15305f">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nöbet"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
@@ -105,6 +105,11 @@ textarea,select{width:100%;font:inherit;color:inherit;background:var(--bg);borde
 .notes{list-style:none;margin:0 0 28px;padding:0;max-width:640px}.notes li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;padding:12px 0 4px;border-top:1px solid var(--line)}
 .notes input{width:24px;height:24px;margin:0;accent-color:light-dark(#24457f,#ffc845)}.notes p{white-space:pre-wrap;overflow-wrap:anywhere}.notes small{font-size:14px;color:var(--soft)}.notes .done p{text-decoration:line-through;color:var(--soft)}.notes .row{gap:16px}
 #mini{margin-bottom:28px;background:var(--card);border-radius:14px;padding:12px 18px 14px}#mini .ttl{margin-bottom:0}#mini ul{margin:0;padding:0;list-style:none}#mini li{padding:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}#mini small{display:block;font-size:14px;color:var(--soft)}
+#mod{margin-bottom:28px;background:var(--card);border-radius:14px;padding:12px 18px 18px}#mod .ttl{margin-bottom:8px}
+#mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#mg button{min-height:84px;border:0;border-radius:12px;background:var(--bg);padding:8px 2px;display:grid;justify-items:center;align-content:center;gap:5px;font-size:13px;font-weight:600;line-height:1.15}#mg i{font-style:normal;font-size:30px;line-height:1}#mg button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--day)}#mg button[aria-pressed=true] i{animation:hop .45s ease-out}@keyframes hop{40%{transform:scale(1.35) rotate(-10deg)}}
+@media(max-width:359px){#mg{gap:6px}#mg button{font-size:12px;letter-spacing:-.02em;padding:8px 0}#mod{padding-inline:12px}}
+#mn{margin-top:14px}#mn b{display:block;font-size:20px;font-weight:800;line-height:1.25}#mi{margin:10px 0 0;color:var(--soft);font-size:15px}#mod .row{margin-top:12px}
+.yag{position:fixed;z-index:30;top:-50px;font-size:34px;pointer-events:none;animation:yag 1.8s ease-in forwards}@keyframes yag{to{transform:translateY(110vh) rotate(260deg)}}@media(prefers-reduced-motion:reduce){.yag{display:none}#mg i{animation:none!important}}
 #wp{margin-bottom:28px;background:var(--card);border-radius:14px;padding:12px 18px 18px}#wp .ttl{margin-bottom:4px}#wp p{color:var(--soft);font-size:15px;margin-bottom:12px}
 a.act{display:inline-flex;align-items:center;gap:9px;text-decoration:none}a.wa{background:#0b7a43;color:#fff;width:100%;justify-content:center;margin-bottom:10px;text-align:center}.wa svg{width:20px;height:20px;flex:none}a.q{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:11px;background:var(--bg);box-shadow:inset 0 0 0 1.500px var(--line);color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}
 #wf{display:grid;gap:12px}#wf label{display:grid;gap:5px;font-weight:600;font-size:15px}#wf input{min-height:46px;width:100%;font:inherit;color:inherit;background:var(--bg);border:1.500px solid var(--soft);border-radius:11px;padding:10px 12px}
@@ -129,7 +134,7 @@ a.act{display:inline-flex;align-items:center;gap:9px;text-decoration:none}a.wa{b
 <p id="cl"></p><p id="next">14 nöbet, 200 saat</p><p id="sub"></p>
 <div id="cd" role="timer" hidden><span id="bd"><b id="cg"></b>gün</span><span><b id="ch"></b>saat</span><span><b id="cm"></b>dakika</span><span><b id="cs"></b>saniye</span></div><div id="pt" hidden><b id="p1"></b><span id="p2"></span></div><div id="pb" hidden><i></i></div></div>
 <div id="live" hidden><div id="bul" hidden><b id="b1"></b><span id="b2"></span></div><div class="ttl"><h3>Önümüzdeki günler</h3><div class="seg" role="group" aria-label="Görünüm aralığı"><button type="button" data-r="7" aria-pressed="true">7 gün</button><button type="button" data-r="ay" aria-pressed="false">Tüm ay</button></div></div><div id="week"></div>
-<div id="mini"></div><div id="wp"><div class="ttl"><h3>Mesaj gönder</h3><button type="button" class="txt" id="wedit" hidden>Alıcıyı değiştir</button></div>
+<div id="mod"><div class="ttl"><h3>Şu anki modun ne?</h3><button type="button" class="txt" id="mu" hidden>Geri al</button></div><div id="mg"></div><div id="mn" role="status"></div><p id="mi" hidden></p></div><div id="mini"></div><div id="wp"><div class="ttl"><h3>Mesaj gönder</h3><button type="button" class="txt" id="wedit" hidden>Alıcıyı değiştir</button></div>
 <div id="wl"></div><form id="wf"><p>Bir kez gir, yalnızca bu telefonda saklanır.</p><label for="wq">Mesajlar nereye gitsin?<select id="wq"><option value="grup">Çift Kişilik Konsey grubuna</option><option value="kisi">Tek kişiye</option></select></label><label for="wn" id="wnl" hidden>Adı<input id="wn" maxlength="30" autocomplete="off" placeholder="Örneğin: Elif"></label><label for="wt" id="wtl" hidden>WhatsApp numarası<input id="wt" type="tel" autocomplete="off" placeholder="05xx xxx xx xx"></label><label for="wr">Bu telefonu kullanan<select id="wr"><option value="ben">Nöbeti tutan kişi</option><option value="yakin">Yakını</option></select></label><div class="row"><button class="act">Kaydet</button><button type="button" class="act line" id="wx" hidden>Vazgeç</button></div><span id="we" role="alert"></span></form></div><div class="two"><div><h3>Sıradaki nöbetler</h3><ol class="rows" id="soon"></ol></div><div id="side"></div></div></div></section>
 <section class="view" id="v-takvim"><div class="head"><h2>Takvim</h2><div class="seg" role="group" aria-label="Görünüm aralığı"><button type="button" data-r="7" aria-pressed="false">7 gün</button><button type="button" data-r="ay" aria-pressed="true">Tüm ay</button></div><div class="mon"><button type="button" data-m="-1" aria-label="Önceki ay">‹</button><b class="mn">Ocak 2027</b><button type="button" data-m="1" aria-label="Sonraki ay">›</button></div></div>
 <div class="wk" aria-hidden="true"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div>
@@ -253,7 +258,7 @@ function render(){
   $('weeks').innerHTML=weeks.map(q=>`<div class="wbar"><span>${wn(q)} ${mn.slice(0,3)}</span><div class="stack" aria-hidden="true">${q.w.map(x=>`<i class="${x.k}" style="width:${T[x.k].h/top*100}%"></i>`).join('')}</div><b>${q.h} saat</b></div>`).join('');
   const gap=all.slice(1).map((x,i)=>({p:all[i],x,h:(x.s-all[i].e)/H})).sort((a,b)=>a.h-b.h),G=g=>`${g.h} saat (${dn(g.p.d)}–${dn(g.x.d)} ${mn} arası)`;
   $('facts').innerHTML=[['Hafta sonu nöbeti',all.filter(x=>dt(x.d).getUTCDay()%6===0).length],...(gap.length?[['İki nöbet arasında en kısa dinlenme',G(gap[0])],['İki nöbet arasında en uzun boşluk',G(gap[gap.length-1])]]:[])].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
-  drawNotes();drawFun();head();
+  drawNotes();drawFun();drawMod();head();
 }
 const dayName=d=>`${dm(d)} ${wd(d)}${works(kind(d))?', '+T[kind(d)].name.toLocaleLowerCase('tr'):''}`;
 function drawNotes(){
@@ -322,6 +327,24 @@ $('bf').onsubmit=async e=>{e.preventDefault();const at=$('bg').value+'T'+$('bz2'
   const [y,m,g]=$('bg').value.split('-'),d=num(+y,m-1,+g);if(await kset('bulusma',{at}))put('bm',works(kind(d))?'Sayaç başladı ama o gün nöbet var, leylek uyarıyor!':'Sayaç başladı, Bugün ekranında görünüyor.')};
 $('bs2').onclick=async()=>{if(await kset('bulusma',null))put('bm','Sayaç kaldırıldı.')};
 $('cay').onclick=e=>{const b=e.target.closest('[data-b]'),d=cayGun(),v=bardak(d);if(b){v[b.dataset.b]++;v.son=b.dataset.b;kset('cay-'+iso(d),v)}else if(e.target.id==='cs3'&&v.cay+v.kahve){const o={d,v:{...v}};kset('cay-'+iso(d),null).then(ok=>{if(ok){sifir=o;drawFun()}})}else if(e.target.id==='cg2'&&sifir)kset('cay-'+iso(sifir.d),sifir.v);else if(e.target.id==='cg2'&&v.cay+v.kahve){const k=v[v.son]?v.son:v.cay?'cay':'kahve';v[k]--;v.son=k;kset('cay-'+iso(d),v)}};
+// Anlık mod: keyif/mod-<gün> içinde {liste:[{k,t}]}; gece nöbetinde nöbetin başladığı güne yazılır
+const MOD={bomba:['😎','Bomba gibiyim',['Leylek gözlüğünü uzattı, ikinize de yakışır.','Bu enerjiyle iki nöbet daha çıkar. Şaka şaka.']],idare:['🙂','İdare eder',['Ne uçuyor ne konuyor, tam ortada süzülüyor.','Leylek buna “seyir irtifası” diyor.']],uyku:['🥱','Uykum var',['Göz kapakları iniş izni istiyor.','Leylek tek ayak üstünde uyumayı öğretebilir.']],beyin:['🤯','Beynim yandı',['Sistem yeniden başlatılıyor, lütfen bekleyin.','Leylek itfaiyeyi aradı, çay getiriyorlar.']],ac:['🍔','Acıktım',['Yaklaşmayın, ısırabilir.','Keyif sekmesindeki çark göreve çağrılıyor.']],cay:['☕','Çay lazım',['Kandaki çay oranı kritik seviyede.','Damardan değil, ince belliden lütfen.']],ozlem:['🥰','Özledim',['Leylek kalbi aldı, yola çıktı.','Konsey acilen toplanmalı.']],bulasma:['😤','Bulaşma!',['Leylek bile iki adım geri çekildi.','Güvenli mesafe: bir koridor.']]};
+const modList=d=>{const l=fun['mod-'+iso(d)]?.liste;return Array.isArray(l)?l.filter(x=>x&&MOD[x.k]&&x.t>0):[]},saat=t=>{const d=new Date(t+3*H);return p2(d.getUTCHours())+':'+p2(d.getUTCMinutes())};
+$('mg').innerHTML=Object.entries(MOD).map(([k,m])=>`<button type="button" data-mod="${k}" aria-pressed="false"><i aria-hidden="true">${m[0]}</i>${m[1]}</button>`).join('');
+function drawMod(){
+  const g=cayGun(),l=modList(g),z=l[l.length-1];$('mu').hidden=!z;
+  for(const b of $('mg').children){const v=String(b.dataset.mod===z?.k);if(b.getAttribute('aria-pressed')!==v)b.setAttribute('aria-pressed',v)}
+  const m=z&&MOD[z.k],h=z?`<b>${m[0]} ${m[1]}</b>${m[2][Math.floor(z.t/6e4)%m[2].length]}<div class="row"><a class="q" target="_blank" rel="noopener" href="${esc(waUrl(`Anlık mod: ${m[0]} ${m[1]}`))}">${grup()?'Konseye bildir':esc(dative(who.ad))+' bildir'}</a></div>`:'Birine dokun, leylek yorumlasın.';
+  if($('mn').dataset.h!==h){$('mn').dataset.h=h;$('mn').innerHTML=h}
+  const say={};let top=0;for(const k in fun)if(k.startsWith('mod-'+iso(g).slice(0,7)))for(const x of fun[k]?.liste||[])if(MOD[x?.k]){say[x.k]=(say[x.k]||0)+1;top++}
+  const b=Object.keys(say).sort((a,c)=>say[c]-say[a])[0];$('mi').hidden=!z;
+  if(z)put('mi',`${l.length>1?'Günün seyri: ':'İşaretlendi: '}${l.slice(-5).map(x=>saat(x.t)+' '+MOD[x.k][0]).join(', ')}.${top>4?` ${AY[dt(g).getUTCMonth()]} ayının modu: ${MOD[b][0]} ${MOD[b][1]}, ${say[b]} kez.`:''}`);
+}
+$('mg').onclick=async e=>{const b=e.target.closest("[data-mod]");if(!b)return;const g=cayGun(),l=modList(g),k=b.dataset.mod,z=l[l.length-1],now=Date.now();
+  // on dakika içinde fikir değişirse yeni kayıt açma, sonuncuyu değiştir
+  const n=z&&(z.k===k||now-z.t<6e5)?l.slice(0,-1):l;if(!await kset('mod-'+iso(g),{liste:[...n,{k,t:now}].slice(-20)})){if($('km').textContent)$('mn').textContent=$('km').textContent,$('mn').dataset.h='';return}
+  for(let i=0;i<14;i++){const x=document.createElement('span');x.className='yag';x.setAttribute('aria-hidden','true');x.textContent=MOD[k][0];x.style.left=Math.random()*92+'%';x.style.animationDelay=Math.random()*.6+'s';document.body.append(x);setTimeout(()=>x.remove(),2600)}};
+$('mu').onclick=()=>{const g=cayGun(),l=modList(g).slice(0,-1);kset('mod-'+iso(g),l.length?{liste:l}:null)};
 // WhatsApp: kişi bilgisi yalnızca bu cihazda durur, siteye ya da ortak kayda gitmez
 // Grubun adı sabit; davet kodu düz metin aramalarında çıkmasın diye ters yazılı (gizlilik sağlamaz)
 const KONSEY='Çift Kişilik Konsey',DAVET='https://chat.whatsapp.com/'+[...atob('Qzk4UFFBMUZsbUQzQ2hQaHp5eDdIQw==')].reverse().join('').trim();
@@ -332,7 +355,7 @@ const grup=()=>who.tur==='grup';
 // WhatsApp bir bağlantıyla hem grup seçip hem yazı yazdırmaya izin vermiyor: hazır mesajda grup listeden seçilir
 const waUrl=t=>grup()?(t?`https://wa.me/?text=${encodeURIComponent(t)}`:DAVET):`https://wa.me/${who.tel}${t?'?text='+encodeURIComponent(t):''}`;
 const alan=()=>{const g=$('wq').value==='grup';$('wtl').hidden=$('wnl').hidden=g;if(!g&&$('wn').value===KONSEY)$('wn').value=''};$('wq').onchange=alan;
-function drawWp(form){const f=form||!who;$('wf').hidden=!f;$('wl').hidden=f;$('wedit').hidden=f;$('wx').hidden=!who;alan();if(f)return;
+function drawWp(form){const f=form||!who;$('wf').hidden=!f;$('wl').hidden=f;if(who&&!form)drawMod();$('wedit').hidden=f;$('wx').hidden=!who;alan();if(f)return;
   const q=who.rol==='yakin'?['Kolay gelsin','Nöbetin nasıl geçiyor?','Çıkınca haber ver','Müsait misin?']:['Nöbete başladım','Nöbetten çıktım','Şu an yoğunum, sonra yazarım','Müsait olunca ara'];
   $('wl').innerHTML=`<a class="act wa" target="_blank" rel="noopener" href="${esc(waUrl(''))}">${svg('<path d="M12 2.500a9.300 9.300 0 0 0-8 14L2.700 21.300l4.900-1.300A9.300 9.300 0 1 0 12 2.500Z"/>')}<span>${grup()?esc(who.ad)+' grubunu aç':esc(dative(who.ad))+' mesaj yaz'}</span></a><p>${grup()?`Hazır mesaja dokun, açılan listeden <b>${esc(who.ad)}</b> grubunu seçip gönder.`:'Dokununca WhatsApp hazır mesajla açılır, göndermek için oradan Gönder’e bas.'}</p><div class="row">${q.map(t=>`<a class="q" target="_blank" rel="noopener" href="${esc(waUrl(t))}">${t}</a>`).join('')}</div>`}
 $('wedit').onclick=()=>{$('wn').value=who.ad;$('wt').value=who.tel?'+'+who.tel:'';$('wr').value=who.rol;$('wq').value=who.tur||'kisi';drawWp(true);$('wn').focus()};
